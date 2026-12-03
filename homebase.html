@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>lets go on an adventure</h1>
+
+<button type="button" onclick="openRandomSite()">together</button>
+
+<script>
+function openRandomSite() {
+  // 1. pool of websites
+  const websites = [
+    "womenilike.html",
+    "yaycat.html",
+    "observing.html",
+    "music.html",
+    "broccolifingers.html",
+    "https://yitiffany.github.io/thehotpotexperience/"
+  ];
+
+  // 2. Pick a random index from the array
+  const randomIndex = Math.floor(Math.random() * websites.length);
+
+  // 3. Open the chosen URL in a new tab ("_blank")
+  window.open(websites[randomIndex], "_blank", "noopener,noreferrer");
+}
+</script>
+</body>
+</html>
