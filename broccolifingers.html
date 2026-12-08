@@ -2,23 +2,46 @@
 <html>
 <head>
 <style>
+body {
+  margin: 0;
+  background: #E8FFAD;
+}
 img {
   display: block;
-  margin: auto;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  touch-action: none;
+  user-select: none;
 }
 </style>
 <title>broccolifingers</title>
 </head>
 <body>
 
-<img src="broccolifingers.png" alt="my fingers are broccoli" style="width:100%">
-<p style="text-align:center;">idk how to make this interactive yet.</p>
+<img id="image" src="broccolifingers.png" alt="my fingers are broccoli" draggable="false">
+<script>
+const image = document.getElementById("image");
+const originalImage = "broccolifingers.png";
+const heldImage = "broccolifinger.png";
 
-<audio controls autoplay>
-  <source src="nichechinesebabies.ogg" type="audio/ogg">
-  <source src="nichechinesebabies.mp3" type="audio/mpeg">
-Your browser does not support the audio element.
-</audio>
+function restoreImage() {
+  image.src = originalImage;
+  image.alt = "my fingers are broccoli";
+}
+
+image.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  image.setPointerCapture(event.pointerId);
+  image.src = heldImage;
+  image.alt = "broccoli finger";
+});
+image.addEventListener("pointerup", restoreImage);
+image.addEventListener("pointercancel", restoreImage);
+image.addEventListener("lostpointercapture", restoreImage);
+window.addEventListener("blur", restoreImage);
+</script>
 
 </body>
 </html>

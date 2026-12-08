@@ -2,17 +2,39 @@
 <html>
 <head>
 <style>
+body {
+  margin: 0;
+  background: black;
+}
 img {
   display: block;
-  margin: auto;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  cursor: pointer;
 }
 </style>
 <title>women i like</title>
 </head>
 <body>
 
-<img src="womenilike.png" alt="women i like" style="width:100%">
-<p style="text-align:center;">idk how to make this interactive yet.</p>
+<img id="stage-image" src="womenilikezero.png" alt="women i like, stage 0">
+<script>
+const stages = [
+  "womenilikezero.png",
+  "womenilikeone.png",
+  "womeniliketwo.png",
+  "womenilikethree.png"
+];
+let stage = 0;
+const image = document.getElementById("stage-image");
+
+image.addEventListener("click", () => {
+  stage = (stage + 1) % stages.length;
+  image.src = stages[stage];
+  image.alt = `women i like, stage ${stage}`;
+});
+</script>
 
 </body>
 </html>

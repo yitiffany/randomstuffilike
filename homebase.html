@@ -1,10 +1,46 @@
 <!DOCTYPE html>
 <html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+h1 {
+  font-family: Papyrus, fantasy;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  line-height: 1.1;
+  font-weight: normal;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+button img {
+  display: block;
+  width: min(95vw, 640px);
+  height: auto;
+}
+button:focus-visible {
+  outline: 3px solid currentColor;
+}
+</style>
+</head>
 <body>
 
-<h1>lets go on an adventure</h1>
+<h1>lets go<br>on an<br>adventure</h1>
 
-<button type="button" onclick="openRandomSite()">together</button>
+<button type="button" onclick="openRandomSite()" aria-label="together">
+  <img src="togetherbutton.png" alt="">
+</button>
 
 <script>
 function openRandomSite() {
@@ -15,7 +51,8 @@ function openRandomSite() {
     "observing.html",
     "music.html",
     "broccolifingers.html",
-    "https://yitiffany.github.io/thehotpotexperience/"
+    "https://yitiffany.github.io/thehotpotexperience/",
+    "jvnefnaf.html"
   ];
 
   // 2. Pick a random index from the array

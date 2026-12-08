@@ -2,17 +2,30 @@
 <html>
 <head>
 <style>
+body {
+  margin: 0;
+}
 img {
   display: block;
-  margin: auto;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  cursor: pointer;
 }
 </style>
 <title>observing</title>
 </head>
 <body>
 
-<img src="observing.png" alt="observing meme" style="width:100%">
-<p style="text-align:center;">i might have the pupils follow.</p>
+<img id="observing-image" src="observing.png" alt="observing image">
+<script>
+const image = document.getElementById("observing-image");
+
+image.addEventListener("click", () => {
+  image.src = "observing.gif";
+  image.alt = "observing animation";
+});
+</script>
 
 </body>
 </html>

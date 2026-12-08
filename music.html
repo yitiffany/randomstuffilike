@@ -1,18 +1,92 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-img {
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: #FFE440;
+  transition: background-color 200ms ease;
+}
+body[data-character="left"] {
+  background-color: #E1E0D5;
+}
+body[data-character="middle"] {
+  background-color: #A2475C;
+}
+body[data-character="right"] {
+  background-color: #4200DC;
+}
+.scene {
+  position: relative;
+  width: min(100vw, 105.274vh);
+  aspect-ratio: 2156 / 2048;
+}
+.scene img {
   display: block;
-  margin: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hotspot {
+  position: absolute;
+  top: 15%;
+  height: 85%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hotspot:focus-visible {
+  outline: 3px solid white;
+}
+.left {
+  left: 0;
+  width: 34%;
+}
+.middle {
+  left: 34%;
+  width: 38%;
+}
+.right {
+  right: 0;
+  width: 28%;
 }
 </style>
 <title>music</title>
 </head>
 <body>
 
-<img src="music.png" alt="music i like" style="width:100%">
-<p style="text-align:center;">i will add music in some sort of way.</p>
+<main class="scene" id="scene">
+  <img id="music-image" src="musiczero.png" alt="Choose a character to explore songs">
+  <button class="hotspot left" type="button" aria-label="Select the left character" data-character="left" data-image="musicpink.png" data-track="mosquitobite.mp3"></button>
+  <button class="hotspot middle" type="button" aria-label="Select the middle character" data-character="middle" data-image="musicsnail.png" data-track="starrypop.mp3"></button>
+  <button class="hotspot right" type="button" aria-label="Select the right character" data-character="right" data-image="musicjvne.png" data-track="tunnel.mp3"></button>
+</main>
+<audio id="track" preload="none"></audio>
+<script>
+const scene = document.getElementById("scene");
+const musicImage = document.getElementById("music-image");
+const track = document.getElementById("track");
+
+scene.addEventListener("click", (event) => {
+  const hotspot = event.target.closest(".hotspot");
+  if (!hotspot) return;
+
+  musicImage.src = hotspot.dataset.image;
+  musicImage.alt = `${hotspot.getAttribute("aria-label")} selected`;
+  document.body.dataset.character = hotspot.dataset.character;
+  track.pause();
+  track.src = hotspot.dataset.track;
+  track.currentTime = 0;
+  track.play().catch((error) => {
+    console.error(`Could not play ${hotspot.dataset.track}:`, error);
+  });
+});
+</script>
 
 </body>
 </html>
