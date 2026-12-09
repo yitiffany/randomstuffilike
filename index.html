@@ -28,12 +28,18 @@ img {
 .description h2 {
   margin-top: 32px;
 }
-.process-items {
-  list-style: none;
-  padding: 0;
+.process-media {
+  width: 100%;
+  max-height: 600px;
+  margin: 16px auto;
 }
-.process-items li {
-  margin: 8px 0;
+.process-media img,
+.process-media video {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+  margin: 16px auto;
+  object-fit: contain;
 }
 </style>
 <title>landingpage</title>
@@ -60,11 +66,11 @@ img {
   <p>With “random stuff i like” I wanted to revisit a childhood interest that I had with The Useless Web, expand on it, make it my own and share my joy with others. ART 74 gave me the opportunity to think differently about how I display my art and interests to others. Originally, I had this habit of creating art for others’ satisfaction without a sense of direction and meaning. Taking what I have learned, I have reclaimed my art, combining many of my interests and experiences, creating something that is uniquely me. Rather than creating art for the satisfaction of others, I have created art for myself based on my own interests with the hopes of sharing the same joy that I got when experiencing something similar for the first time. I see “random stuff i like” growing alongside me and expanding over time. In the future, I would like to put more focus on better understanding the code and relying less on the assistance of AI. I think it would be a good way of demonstrating my progress as an artist if my work continues to progress alongside me. This is why I have the phrasing on the initial page as “lets go on an adventure together”. The user explores my interests and witnesses my growth alongside me.</p>
 
   <h2>Process Photos/Videos</h2>
-  <ul class="process-items">
-    <li>progresszero</li>
-    <li>progressone</li>
-    <li>progress two</li>
-  </ul>
+  <div class="process-media">
+    <img src="processzero.png" alt="Process photo zero">
+    <video src="progressone.mp4" controls></video>
+    <video src="progresstwo.mp4" controls></video>
+  </div>
 </main>
 
 <p style="text-align:center; font-size:160%;"><a href="homebase.html">click here to experience "random stuff i like" for yourself.</a></p>
